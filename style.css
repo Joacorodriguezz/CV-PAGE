@@ -1,0 +1,238 @@
+:root {
+    --primary-color: #000;
+    --background: #fff;
+    --font-main: 'Times New Roman', Times, serif;
+    --h1-size: 18pt;
+    --h2-size: 11pt;
+    --h3-size: 10.5pt;
+    --text-size: 9.5pt;
+    --line-height: 1.15;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--primary-color);
+    background-color: #f0f2f5;
+    line-height: var(--line-height);
+    font-size: var(--text-size);
+}
+
+.controls {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.download-btn {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Arial, sans-serif;
+    transition: background-color 0.3s;
+}
+
+.download-btn:hover {
+    background-color: #0056b3;
+}
+
+.cv-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.cv-container {
+    width: 210mm;
+    /* A4 width */
+    background-color: var(--background);
+    padding: 10mm 15mm;
+    box-sizing: border-box;
+    /* Removed min-height so it shrinks exactly to its content and doesn't spill over to an empty 2nd page */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: var(--h1-size);
+    font-weight: bold;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+header h2 {
+    font-size: var(--h2-size);
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.contact-info {
+    font-size: 10.5pt;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+}
+
+.contact-info a {
+    color: #333;
+    text-decoration: none;
+}
+
+.separator {
+    margin: 0 3px;
+    font-weight: bold;
+}
+
+section {
+    margin-bottom: 10px;
+}
+
+section h3 {
+    font-size: var(--h3-size);
+    text-transform: uppercase;
+    font-weight: bold;
+    margin-bottom: 4px;
+    border-bottom: 1.5px solid var(--primary-color);
+    padding-bottom: 2px;
+}
+
+.section-content {
+    text-align: justify;
+}
+
+.section-content p {
+    margin-bottom: 4px;
+}
+
+/* Experience & Education Entries */
+.job-entry,
+.education-entry {
+    margin-bottom: 8px;
+}
+
+.job-entry:last-child {
+    margin-bottom: 0;
+}
+
+.job-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.job-title-company strong {
+    font-size: 11.5pt;
+}
+
+.company-name {
+    font-style: italic;
+    display: inline-block;
+    color: #333;
+}
+
+.job-date-location {
+    text-align: right;
+    font-size: 11pt;
+}
+
+.job-date-location strong {
+    display: block;
+}
+
+.job-date-location em {
+    font-style: italic;
+    color: #333;
+}
+
+.job-entry ul {
+    padding-left: 18px;
+    list-style-type: disc;
+}
+
+.job-entry ul li {
+    margin-bottom: 1px;
+}
+
+/* Education Details */
+.edu-details {
+    margin-top: 2px;
+}
+
+/* Skills */
+.skills-pg {
+    margin-bottom: 3px;
+}
+
+.skills-pg:last-child {
+    margin-bottom: 0;
+}
+
+/* Certifications */
+.cert-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cert-list li {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.cert-name {
+    font-weight: normal;
+}
+
+.cert-date {
+    text-align: right;
+}
+
+/* Print Specific Rules */
+@media print {
+    body {
+        background-color: #fff;
+    }
+
+    .controls.no-print {
+        display: none !important;
+    }
+
+    .cv-wrapper {
+        padding: 0;
+        display: block;
+    }
+
+    .cv-container {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+        margin: 0;
+    }
+}
